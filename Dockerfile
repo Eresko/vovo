@@ -2,7 +2,10 @@ FROM php:8.4-fpm
 
 # Установка зависимостей
 RUN apt-get update && apt-get install -y \
-    libpq-dev zip unzip \
+    libpq-dev \
+    zip \
+    unzip \
+    netcat-openbsd \
     && docker-php-ext-install pdo_pgsql pgsql
 
 # Установка Composer
@@ -25,3 +28,10 @@ RUN mkdir -p storage/framework/{views,cache,sessions} \
     && chown -R www-data:www-data storage bootstrap/cache /tmp \
     && chmod -R 775 storage bootstrap/cache \
     && chmod 1777 /tmp
+
+
+
+COPY docker-entrypoint.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+ENTRYPOINT ["docker-entrypoint.sh"]
+CMD ["php-fpm"]

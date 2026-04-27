@@ -10,7 +10,8 @@ VOVO — это тестовое задание на Laravel 12, обеспеч�
 Используем Docker и Docker Compose.
 
 Реализация патерна Strategy 2 варианта поиска через Eloquent или ElasticSearch
-Через патерн Dependency Injection 
+Через патерн Dependency Injection
+Добавлен Decorator для кеша и Observer для сброса кеша
 ---
 
 ## Структура Docker
@@ -37,7 +38,7 @@ git clone <репозиторий>
 
 2. **Собираем контейнеры**
 
-docker-compose build
+docker compose up -d --build 
 
 3. **Запускаем контейнеры**
 
@@ -47,24 +48,5 @@ docker-compose up -d
 
 docker exec -it vovo_laravel_php composer install
 
-5. **Настройка окружения**
-
-docker exec -it vovo_laravel_php cp .env.example .env
-
-6. **Миграции**
-
-docker exec -it vovo_laravel_php php artisan migrate
-
-7. **Миграции**
-
-docker exec -it vovo_laravel_php php artisan migrate
-
-8. **Запускаем сиды**
-
-docker exec -it vovo_laravel_php php artisan db:seed
-
-9. **Очереди**
-docker exec -it laravel_queue php artisan queue:work --sleep=3 --tries=3 --timeout=90
-
-10. **Геренация OPENAPI**
+5. **Геренация OPENAPI**
 docker exec -it vovo_laravel_php php artisan swagger:generate

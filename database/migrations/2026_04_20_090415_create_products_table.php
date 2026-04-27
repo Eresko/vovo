@@ -20,7 +20,7 @@ return new class extends Migration
             $table->float('rating')->default(0)->index()->comment('Рейтинг');
             $table->timestamps();
 
-            $table->fulltext('name');
+            $table->index(['name']);
         });
     }
 
