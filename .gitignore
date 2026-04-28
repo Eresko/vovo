@@ -28,3 +28,5 @@ yarn-error.log
 /storage/log
 /storage/api-docs/*.*
 storage/*.log
+storage/framework/*
+storage/framework/sessions/*

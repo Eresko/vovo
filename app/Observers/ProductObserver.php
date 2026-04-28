@@ -25,10 +25,10 @@ class ProductObserver
 
     private function clearSearchCache(): void
     {
-        if ($this->cache->supportsTags()) {
-            $this->cache->tags(['products_search'])->flush();
-        } else {
+
+        $this->cache->supportsTags() ?
+            $this->cache->tags(['products_search'])->flush() :
             $this->cache->forget('products_index_all');
-        }
+
     }
 }
